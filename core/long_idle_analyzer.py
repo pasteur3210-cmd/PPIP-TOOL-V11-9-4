@@ -15,6 +15,7 @@ from typing import Any
 from openpyxl import load_workbook
 
 from collectors.backlog_reader import _region_from_name
+from utils.excel_range import sheet_headers, data_rows
 
 FINISHED_YEARS = (2023, 2024, 2025, 2026)
 FINISHED_SHEET_PATTERN = re.compile(
@@ -206,22 +207,13 @@ def analyze_long_idle_models(zip_path, as_of_date, logger: logging.Logger | None
 
                 # Read next/current shipment candidates from the workbook's left-most sheet.
                 ws = wb[first_sheet]
-                headers = [str(ws.cell(1, c).value or "").strip() for c in range(1, ws.max_column + 1)]
+                headers = [str(v or "").strip() for v in sheet_headers(ws, logger)]
                 model_col = _find_col(headers, MODEL_HEADERS)
                 fcd_col = _find_col(headers, CURRENT_FCD_HEADERS)
                 qty_col = _find_col(headers, SHIPMENT_QTY_HEADERS)
                 if model_col and fcd_col:
-                    blank_model_streak = 0
-                    for r in range(2, ws.max_row + 1):
+                    for r in data_rows(ws, [model_col], logger):
                         raw_model = ws.cell(r, model_col).value
-                        if raw_model is None or str(raw_model).strip() == "":
-                            blank_model_streak += 1
-                            if blank_model_streak >= 100:
-                                if logger:
-                                    logger.debug("SIX_MONTH_FIRST_SHEET_TRAILING_BLANK_STOP | file=%s | sheet=%s | row=%s", path.name, first_sheet, r)
-                                break
-                            continue
-                        blank_model_streak = 0
                         stats["future_rows_scanned"] += 1
                         key_model = normalize_model_name(raw_model)
                         fcd = _to_date(ws.cell(r, fcd_col).value)
@@ -261,24 +253,15 @@ def analyze_long_idle_models(zip_path, as_of_date, logger: logging.Logger | None
                         )
                         logger.info("FINISHED_SHEET_FOUND | file=%s | region=%s | sheet=%s", path.name, region, sheet_name)
                     ws_h = wb[sheet_name]
-                    h_headers = [str(ws_h.cell(1, c).value or "").strip() for c in range(1, ws_h.max_column + 1)]
+                    h_headers = [str(v or "").strip() for v in sheet_headers(ws_h, logger)]
                     h_model_col = _find_col(h_headers, MODEL_HEADERS)
                     actual_col = _find_col(h_headers, ACTUAL_DATE_HEADERS)
                     if not h_model_col or not actual_col:
                         if logger:
                             logger.warning("DATA_QUALITY | FINISHED_SHEET_MISSING_COLUMN | file=%s | sheet=%s | model_col=%s | actual_date_col=%s", path.name, sheet_name, bool(h_model_col), bool(actual_col))
                         continue
-                    blank_model_streak = 0
-                    for r in range(2, ws_h.max_row + 1):
+                    for r in data_rows(ws_h, [h_model_col], logger):
                         raw_model = ws_h.cell(r, h_model_col).value
-                        if raw_model is None or str(raw_model).strip() == "":
-                            blank_model_streak += 1
-                            if blank_model_streak >= 100:
-                                if logger:
-                                    logger.debug("SIX_MONTH_FINISHED_TRAILING_BLANK_STOP | file=%s | sheet=%s | row=%s", path.name, sheet_name, r)
-                                break
-                            continue
-                        blank_model_streak = 0
                         stats["history_rows_scanned"] += 1
                         key_model = normalize_model_name(raw_model)
                         actual = _to_date(ws_h.cell(r, actual_col).value)
