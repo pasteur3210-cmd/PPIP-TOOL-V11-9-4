@@ -1,0 +1,69 @@
+name: Build PPIP Reporter EXE
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+      - master
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+          python -m pip install pytest
+
+      - name: Python syntax check
+        run: |
+          python -m compileall .
+
+      - name: Verify Factory Notice integration import
+        run: |
+          python -c "from integrations.factory_notice_connector import enrich_rows_with_latest_fn, DEFAULT_FN_SEARCH_ENDPOINT; from integrations.factory_notice_browser import default_profile_dir, launch_fn_login_browser, check_fn_session_browser; print('Factory Notice browser integration import PASS', default_profile_dir())"
+
+      - name: Run all regression tests
+        run: |
+          python -m pytest tests -q
+
+      - name: Build Streamlit EXE
+        run: |
+          pyinstaller --clean --noconfirm PPIP_Reporter.spec
+
+      - name: Verify integrations module packaged in EXE
+        shell: pwsh
+        run: |
+          $listing = & pyi-archive_viewer -l dist/PPIP_Production_Planning_Reporter.exe 2>&1 | Out-String
+          $listing | Out-File -FilePath pyinstaller_archive_listing.txt -Encoding utf8
+          if ($listing -notmatch 'integrations(\\.|/)factory_notice_connector|integrations.factory_notice_connector') {
+            Write-Host $listing
+            throw 'Factory Notice connector module was not found in the PyInstaller EXE archive.'
+          }
+          if ($listing -notmatch 'integrations(\\.|/)factory_notice_browser|integrations.factory_notice_browser') {
+            Write-Host $listing
+            throw 'Factory Notice browser module was not found in the PyInstaller EXE archive.'
+          }
+          Write-Host 'PyInstaller package verification PASS: Factory Notice connector + browser modules found.'
+
+      - name: Upload EXE artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: PPIP_Production_Planning_Reporter_EXE
+          path: |
+            dist/PPIP_Production_Planning_Reporter.exe
+            README.md
+            README_GITHUB_BUILD.md
+            pyinstaller_archive_listing.txt
+          if-no-files-found: error
