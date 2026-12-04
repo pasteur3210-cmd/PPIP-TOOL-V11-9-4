@@ -10,6 +10,7 @@ import re
 import pandas as pd
 import logging
 from openpyxl import load_workbook
+from utils.excel_range import sheet_headers, data_rows
 
 REGION_KEYS = ["EU-Czech", "EU-Spain", "NA", "ROW"]
 
@@ -190,9 +191,9 @@ def _cell_is_green(cell) -> bool:
     return g >= 140 and g >= r + 45 and g >= b + 45
 
 
-def _row_is_shipped_green(ws, excel_row: int, first_col: int = 1, last_col: int = 12) -> tuple[bool, int, int]:
+def _row_is_shipped_green(ws, excel_row: int, first_col: int = 1, last_col: int = 12, max_col: int | None = None) -> tuple[bool, int, int]:
     """Detect shipped rows by green fill count across key columns A~L."""
-    cells = [ws.cell(excel_row, col) for col in range(first_col, min(last_col, ws.max_column) + 1)]
+    cells = [ws.cell(excel_row, col) for col in range(first_col, min(last_col, max_col if max_col is not None else ws.max_column) + 1)]
     checked = len(cells)
     green_count = sum(1 for cell in cells if _cell_is_green(cell))
     # User's shipped rows are painted green across the row. Use >= 6 key cells to
@@ -240,7 +241,7 @@ def _read_excel_file_with_openpyxl(path: Path, region: str, logger: logging.Logg
             ws = wb[sheet]
             if ws.max_row < 2:
                 continue
-            headers = _standardize_columns([ws.cell(1, c).value for c in range(1, ws.max_column + 1)])
+            headers = _standardize_columns(sheet_headers(ws, logger))
             model_col = _find_model_column(headers)
             joined_cols = "|".join(headers).lower()
             if not any(k in joined_cols for k in ["model", "shipment", "current fcd", "sor"]):
@@ -250,12 +251,12 @@ def _read_excel_file_with_openpyxl(path: Path, region: str, logger: logging.Logg
             loaded = 0
             shipped = 0
             strikethrough = 0
-            for r in range(2, ws.max_row + 1):
-                values = [ws.cell(r, c).value for c in range(1, ws.max_column + 1)]
+            for r in data_rows(ws, range(1, len(headers) + 1), logger):
+                values = [ws.cell(r, c).value for c in range(1, len(headers) + 1)]
                 if all(v is None or str(v).strip() == "" for v in values):
                     continue
                 record = {headers[i] if headers[i] else f"Column_{i+1}": values[i] for i in range(len(headers))}
-                is_shipped, green_count, checked_cells = _row_is_shipped_green(ws, r, 1, 12)
+                is_shipped, green_count, checked_cells = _row_is_shipped_green(ws, r, 1, 12, max_col=len(headers))
                 is_strikethrough = _row_has_model_strikethrough(ws, r, model_col)
                 record["__source_file"] = path.name
                 record["__sheet_name"] = sheet
