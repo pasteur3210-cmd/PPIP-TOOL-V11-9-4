@@ -1,0 +1,46 @@
+.....................................................                    [100%]
+53 passed in 1.47s
+2026-12-04 11:34:05,674 | INFO | ppip | main.generate_report:32 | RUN_START | run_id=20261204_113405 | as_of_date=2026-06-24 | zip_path=/tmp/tmpbyq78_uw/production_schedule.zip | include_tbd=True | sheet_mode=first | exclude_green=True | selected_sheets=None | factory_mapping_path=None | update_factory_notice=False | fn_query_mode=browser
+2026-12-04 11:34:05,674 | INFO | ppip | backlog_reader._excel_files_in_zip_temp:86 | UNZIP_SOURCE | zip=production_schedule.zip | excel_files=1
+2026-12-04 11:34:05,675 | INFO | ppip | backlog_reader.read_backlog_zip:363 | UNZIP_SOURCE | zip=production_schedule.zip | excel_files=1 | as_of_date=2026-06-24 | sheet_mode=first
+2026-12-04 11:34:05,678 | INFO | ppip | backlog_reader._read_excel_file_with_openpyxl:237 | LOAD_WORKBOOK | file=EU-Spain.xlsx | sheets=1 | engine=openpyxl
+2026-12-04 11:34:05,678 | INFO | ppip | backlog_reader._choose_sheets:111 | SHEET_MODE_FIRST | file=EU-Spain.xlsx | selected_sheet=Forecast | total_sheets=1
+2026-12-04 11:34:05,678 | INFO | ppip | excel_range.sheet_headers:15 | EXCEL_EFFECTIVE_RANGE | sheet=Forecast | raw_rows=3 | raw_cols=8 | header_cols=8
+2026-12-04 11:34:05,678 | INFO | ppip | excel_range.data_rows:31 | EXCEL_SHEET_SCAN_START | sheet=Forecast | candidate_rows=2
+2026-12-04 11:34:05,678 | INFO | ppip | excel_range.data_rows:37 | EXCEL_SHEET_SCAN_DONE | sheet=Forecast | rows=2 | elapsed=0.000s
+2026-12-04 11:34:05,678 | INFO | ppip | backlog_reader._read_excel_file_with_openpyxl:277 | LOAD_SOURCE | file=EU-Spain.xlsx | sheet=Forecast | region=EU-Spain | rows=2 | shipped_green_rows=0 | model_strikethrough_rows=0 | cols=8
+2026-12-04 11:34:05,737 | INFO | ppip | backlog_reader.read_backlog_zip:376 | LOAD_SOURCE_DONE | total_raw_rows=2
+2026-12-04 11:34:05,737 | INFO | ppip | long_idle_analyzer.analyze_long_idle_models:159 | LONG_IDLE_HISTORY_SCAN_START | zip=/tmp/tmpbyq78_uw/production_schedule.zip | as_of_date=2026-06-24 | years=2023,2024,2025,2026
+2026-12-04 11:34:05,738 | INFO | ppip | long_idle_analyzer.analyze_long_idle_models:163 | SIX_MONTH_ANALYSIS_START | zip=/tmp/tmpbyq78_uw/production_schedule.zip | as_of_date=2026-06-24
+2026-12-04 11:34:05,741 | INFO | ppip | long_idle_analyzer.analyze_long_idle_models:206 | SIX_MONTH_FIRST_SHEET_SELECTED | file=EU-Spain.xlsx | region=EU-Spain | sheet=Forecast
+2026-12-04 11:34:05,741 | INFO | ppip | excel_range.sheet_headers:15 | EXCEL_EFFECTIVE_RANGE | sheet=Forecast | raw_rows=3 | raw_cols=8 | header_cols=8
+2026-12-04 11:34:05,741 | INFO | ppip | excel_range.data_rows:31 | EXCEL_SHEET_SCAN_START | sheet=Forecast | candidate_rows=2
+2026-12-04 11:34:05,741 | INFO | ppip | excel_range.data_rows:37 | EXCEL_SHEET_SCAN_DONE | sheet=Forecast | rows=2 | elapsed=0.000s
+2026-12-04 11:34:05,741 | WARNING | ppip | long_idle_analyzer.analyze_long_idle_models:288 | LONG_IDLE_FINISHED_SHEET_MISSING | file=EU-Spain.xlsx | region=EU-Spain | year=2023
+2026-12-04 11:34:05,742 | WARNING | ppip | long_idle_analyzer.analyze_long_idle_models:288 | LONG_IDLE_FINISHED_SHEET_MISSING | file=EU-Spain.xlsx | region=EU-Spain | year=2024
+2026-12-04 11:34:05,742 | WARNING | ppip | long_idle_analyzer.analyze_long_idle_models:288 | LONG_IDLE_FINISHED_SHEET_MISSING | file=EU-Spain.xlsx | region=EU-Spain | year=2025
+2026-12-04 11:34:05,742 | WARNING | ppip | long_idle_analyzer.analyze_long_idle_models:288 | LONG_IDLE_FINISHED_SHEET_MISSING | file=EU-Spain.xlsx | region=EU-Spain | year=2026
+2026-12-04 11:34:05,742 | WARNING | ppip | long_idle_analyzer.analyze_long_idle_models:366 | LONG_IDLE_UNMATCHED_CURRENT | region=EU-Spain | model=M1 | pn=[] | family=M1
+2026-12-04 11:34:05,742 | WARNING | ppip | long_idle_analyzer.analyze_long_idle_models:366 | LONG_IDLE_UNMATCHED_CURRENT | region=EU-Spain | model=M2 | pn=[] | family=M2
+2026-12-04 11:34:05,742 | INFO | ppip | long_idle_analyzer.analyze_long_idle_models:436 | LONG_IDLE_HISTORY_SCAN_DONE | years=2023,2024,2025,2026 | sheets_found=0 | found_by_year={2023: 0, 2024: 0, 2025: 0, 2026: 0} | missing_by_year={2023: 1, 2024: 1, 2025: 1, 2026: 1} | valid_history_rows=0 | invalid_actual_rows=0 | flagged=0
+2026-12-04 11:34:05,742 | INFO | ppip | long_idle_analyzer.analyze_long_idle_models:447 | SIX_MONTH_ANALYSIS_DONE | stats={'excel_files': 1, 'finished_sheets_found': 0, 'finished_sheets_found_by_year': {2023: 0, 2024: 0, 2025: 0, 2026: 0}, 'finished_sheets_missing_by_year': {2023: 1, 2024: 1, 2025: 1, 2026: 1}, 'history_years_requested': [2023, 2024, 2025, 2026], 'history_rows_scanned': 0, 'history_valid_actual_rows': 0, 'future_rows_scanned': 2, 'future_valid_fcd_rows': 1, 'future_blank_fcd_model_keys': 1, 'blank_fcd_fallback_models': 0, 'matched_model_keys': 0, 'flagged_models': 0, 'invalid_actual_date_rows': 0, 'missing_current_fcd_rows': 1, 'unmatched_current_models': 2, 'audit_rows': [{'Region': 'EU-Spain', 'Model Name': 'M1', 'Model Family': 'M1', 'PN': '', '配對狀態': 'NO_HISTORY', '配對方式': '未配對', '配對Key': '', '歷史候選機種': '', '原因': 'Finished 2023~2026 找不到相同PN、精確Model或唯一系列資料', 'Current FCD狀態': '有日期'}, {'Region': 'EU-Spain', 'Model Name': 'M2', 'Model Family': 'M2', 'PN': '', '配對狀態': 'NO_HISTORY', '配對方式': '未配對', '配對Key': '', '歷史候選機種': '', '原因': 'Finished 2023~2026 找不到相同PN、精確Model或唯一系列資料', 'Current FCD狀態': '空白'}], 'audit_total': 2, 'audit_review': 0, 'audit_no_history': 2}
+2026-12-04 11:34:05,770 | WARNING | ppip | normalizer.normalize_backlog:153 | DATA_QUALITY | PN_MISSING | row=1 | model_raw=M1 | source=EU-Spain.xlsx
+2026-12-04 11:34:05,770 | WARNING | ppip | normalizer._to_date:61 | DATA_QUALITY | DATE_TBD | row=2 | field=current_fcd | value=TBD
+2026-12-04 11:34:05,771 | WARNING | ppip | normalizer.normalize_backlog:153 | DATA_QUALITY | PN_MISSING | row=2 | model_raw=M2 | source=EU-Spain.xlsx
+2026-12-04 11:34:05,771 | INFO | ppip | normalizer.normalize_backlog:164 | PN_EXTRACTION_DONE | model_raw_pattern_rows=0 | pn_extracted_rows=0 | pn_from_model_rows=0 | pn_missing_rows=2
+2026-12-04 11:34:05,771 | INFO | ppip | normalizer.normalize_backlog:169 | NORMALIZE_DONE | rows=2 | total_shipment_qty=150
+2026-12-04 11:34:05,771 | INFO | ppip | main.generate_report:60 | PN_VALIDATION | model_raw_pattern_rows=0 | pn_extracted_rows=0 | pattern_missing=0
+2026-12-04 11:34:05,771 | INFO | ppip | factory_mapping.apply_factory_mapping:161 | FACTORY_MAPPING_APPLIED | rows=2 | matched=0 | missing=2 | conflicts=0 | region_model=0 | all_model=0 | model_only_unique=0
+2026-12-04 11:34:05,771 | WARNING | ppip | factory_mapping.apply_factory_mapping:176 | FACTORY_MAPPING_REVIEW_EXAMPLES | examples=[('MISSING', 'EU-Spain', 'M1'), ('MISSING', 'EU-Spain', 'M2')]
+2026-12-04 11:34:05,771 | INFO | ppip | main.generate_report:76 | ROW_SPLIT | total_rows=2 | report_rows=2 | shipped_green_rows=0 | model_strikethrough_excluded_rows=0 | exclude_green=True
+2026-12-04 11:34:05,771 | INFO | ppip | validator.validate_report_inputs:25 | PRECHECK | status=PASS | rows=2 | raw_qty=150 | missing_model=0 | missing_current_fcd=0
+2026-12-04 11:34:05,771 | INFO | ppip | schedule_rules.apply_schedule_rules:33 | RULES_DONE | schedule_rows=1 | risk_rows=1 | include_tbd=True
+2026-12-04 11:34:05,796 | INFO | ppip | loading_matrix.build_loading_tables:99 | BUILD_MATRIX | dated_rows=1 | blank_fcd_rows=1 | loading_rows=2 | loading_qty=150 | blank_fcd_qty=50 | monthly_qty=150 | weekly_qty=150
+2026-12-04 11:34:05,799 | INFO | ppip | main.generate_report:95 | FN_DATE_LOADING_JOIN_START | enabled=False
+2026-12-04 11:34:05,800 | INFO | ppip | dvt_report_writer.write_dvt_report:272 | EXPORT_START | output=/tmp/tmpbyq78_uw/outputs/DVT_Production_Schedule_2026-06-24_20261204_113405.xlsx
+2026-12-04 11:34:05,801 | INFO | ppip | dvt_report_writer._prepare_factory_notice_latest_rows:254 | FN_MODEL_MAPPING_DONE | source_rows=2 | unique_pn=0 | mapped_models=0 | conflicts=0
+2026-12-04 11:34:05,846 | INFO | ppip | dvt_report_writer.write_dvt_report:343 | EXPORT_SUCCESS | output=/tmp/tmpbyq78_uw/outputs/DVT_Production_Schedule_2026-06-24_20261204_113405.xlsx | sheets=13
+2026-12-04 11:34:05,850 | INFO | ppip | validator.validate_output:80 | VALIDATE_QTY | raw_loading_qty=150 | monthly_qty=150 | blank_fcd_loading_qty=50 | status=PASS | validation=/tmp/tmpbyq78_uw/validation/validation_log_20261204_113405.xlsx
+2026-12-04 11:34:05,851 | INFO | ppip | main.generate_report:178 | RUN_END | status=SUCCESS | run_id=20261204_113405 | duration_seconds=0.18 | output=/tmp/tmpbyq78_uw/outputs/DVT_Production_Schedule_2026-06-24_20261204_113405.xlsx
+2026-12-04 11:34:05,852 | INFO | ppip | main.generate_report:198 | LOG_BUNDLE_CREATED | path=/tmp/tmpbyq78_uw/outputs/PPIP_Execution_Logs_20261204_113405.zip
+SMOKE_TEST_PASS 20261204_113405

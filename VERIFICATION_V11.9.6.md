@@ -1,0 +1,2 @@
+# Verification
+Linux Python 3.13.5: pytest 53 passed; compileall PASS; standalone smoke PASS. Tests assert all four file handlers are closed and files can be removed, including injected failure. Windows Python 3.12 and PyInstaller build pending GitHub Actions; Ruff unavailable. Live FN and real backlog not rerun for this targeted patch. Prior 49 tests plus newly collected smoke and 3 lifecycle tests.

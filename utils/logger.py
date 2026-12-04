@@ -22,6 +22,16 @@ def new_run_id() -> str:
     return datetime.now().strftime("%Y%m%d_%H%M%S")
 
 
+def close_logging(logger: logging.Logger) -> None:
+    """Detach and close PPIP-owned handlers, including Windows file handles."""
+    for handler in list(logger.handlers):
+        logger.removeHandler(handler)
+        try:
+            handler.flush()
+        finally:
+            handler.close()
+
+
 def setup_logging(run_id: str, base_dir: str | Path = "logs", console: bool = True) -> logging.Logger:
     """Create PPIP logger with runtime, error and data-quality handlers."""
     base = Path(base_dir)
@@ -30,7 +40,7 @@ def setup_logging(run_id: str, base_dir: str | Path = "logs", console: bool = Tr
 
     logger = logging.getLogger("ppip")
     logger.setLevel(logging.DEBUG)
-    logger.handlers.clear()
+    close_logging(logger)
     logger.propagate = False
     formatter = logging.Formatter(LOG_FORMAT)
 

@@ -16,7 +16,7 @@ from integrations.factory_notice_connector import enrich_date_loading_with_lates
 from integrations.factory_notice_browser import check_fn_session_browser
 from core.validator import validate_report_inputs, validate_output
 from reports.dvt_report_writer import write_dvt_report
-from utils.logger import setup_logging, write_run_summary, write_test_log, new_run_id, get_log_paths
+from utils.logger import setup_logging, write_run_summary, write_test_log, new_run_id, get_log_paths, close_logging
 
 
 def generate_report(zip_path, as_of_date, include_tbd=True, output_dir="outputs", log_dir=None, validation_dir="validation", sheet_mode="first", selected_sheets=None, exclude_green=True, factory_mapping_path=None, update_factory_notice=False, fn_endpoint=DEFAULT_FN_SEARCH_ENDPOINT, fn_query_mode="browser", fn_browser_profile_dir=None):
@@ -208,6 +208,8 @@ def generate_report(zip_path, as_of_date, include_tbd=True, output_dir="outputs"
         logger.exception("CRITICAL | RUN_FAILED | run_id=%s | duration_seconds=%s | error=%s", run_id, elapsed, exc)
         write_run_summary(run_id, "FAILED", {**summary, "error": str(exc), "duration_seconds": elapsed}, base_dir=log_dir)
         raise
+    finally:
+        close_logging(logger)
 
 
 if __name__ == "__main__":
